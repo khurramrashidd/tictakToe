@@ -1,8 +1,9 @@
+import os
 from flask import Flask, render_template, jsonify, request, session
 import json
 
 app = Flask(__name__)
-app.secret_key = 'tictactoe_secret_key_2024'
+app.secret_key = os.environ.get("SECRET_KEY", "change-this-secret-key")
 
 def check_winner(board):
     wins = [
